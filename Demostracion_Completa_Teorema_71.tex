@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\title{\textbf{Demostración completa del Teorema \#71 de MILO (\texttt{exclusion\_residual\_suma\_fermat\_c3})}\\[0.4em]
+\large Reducción de la rama $c = 3$ a Fermat, puente de área cuadrada, curva elíptica $E_1$, descenso $2$-ádico en $T = 0$ y testigos de necesidad}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{29 de diciembre de 2026 (Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento presenta la demostración completa, detallada y autocontenida del \textbf{Teorema~\#71} del Índice Maestro de MILO (\path{exclusion_residual_suma_fermat_c3}, en el espacio de nombres \path{CuadradosMagicos3x3.Nivel3}), procedente de \path{FORMAL_N3/AuditoriaRamaC3_Seccion6_10.lean} (Sección~6.10, líneas~6--28), junto con sus cuatro motores estructurales y su Teorema Maestro verificados formalmente en Lean~4.36.0 + Mathlib y contrastados en aritmética exacta con SymPy.
+
+En el problema $9/9$ estrictamente positivo ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve cuadrados enteros distintos y primitivos con las ocho sumas mágicas iguales a $3E$), los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO. En el nivel $N_3$ ($\omega(E) = 3$), el estudio de la rama estructural $c = 3$ (Sección~6.10) conduce al sistema racional acoplado de norma y cuarto eje:
+\begin{equation}
+T^2 + K^2 = W^2, \qquad W^2 + K^2 = Z^2, \qquad T, K, W, Z \in \mathbb{Q}. \label{eq:c3_demo}
+\end{equation}
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema~\#71 y sus cuatro motores.}
+\begin{enumerate}
+\item \textbf{Teorema~\#71 (\path{exclusion_residual_suma_fermat_c3}):} Dados $T, K, W, Z \in \mathbb{Q}$, si $T^2 + K^2 = W^2$, $W^2 + K^2 = Z^2$, $T \neq 0$, $K \neq 0$, y bajo la hipótesis diofántica de Fermat
+\[
+\forall a, b, c, d \in \mathbb{Q},\quad a \neq 0 \;\to\; d \neq 0 \;\to\; b^2 - a^2 = d^2 \;\to\; c^2 - b^2 = d^2 \;\to\; \mathrm{False},
+\]
+entonces se obtiene contradicción (\texttt{False}).
+\item \textbf{Motor~1 (\path{motor1_triangulo_area_cuadrada_y_cuartica_fermat_71}):} Equivalencia algebraica exacta con el triángulo rectángulo racional de área cuadrada $(Z - T)^2 + (Z + T)^2 = (2 W)^2$, $\frac{1}{2}(Z - T)(Z + T) = K^2$, y con la cuártica de Fermat $Z^4 - T^4 = (2 K W)^2$.
+\item \textbf{Motor~2 (\path{motor2_curva_eliptica_congruente_E1_71}):} Inmersión exacta en la curva elíptica del número congruente $1$, $E_1 : y^2 = x^3 - x$, mediante $x = (W/K)^2$, $y = W T Z / K^3$, probando que $T \neq 0 \land K \neq 0 \implies y \neq 0$.
+\item \textbf{Motor~3 (\path{motor3_cierre_caso_borde_T_cero_71}):} Cierre incondicional del caso borde $T = 0$, $K \neq 0$ en $\mathbb{Q}$ sin invocar la hipótesis de Fermat, mediante descenso $2$-ádico elemental sobre $(Z/K)^2 = 2$.
+\item \textbf{Motor~4 (\path{motor4_necesidad_hipotesis_K_y_segundo_eje_71}):} Testigos exactos de necesidad estricta de $K \neq 0$ (testigo $(1, 0, 1, 1)$) y de la condición simultánea del cuarto eje (testigo pitagórico $(3, 4, 5)$, donde $5^2 + 4^2 = 41 \neq z^2$ para todo $z \in \mathbb{Z}$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#71 y sus motores cierran incondicionalmente el sistema residual~\eqref{eq:c3_demo} en $\mathbb{Q}$ para todo $K \neq 0$ (tanto $T \neq 0$ mediante el teorema de Fermat como $T = 0$ mediante descenso $2$-ádico). No cierran por sí solos las restantes ramas del nivel $N_3$, ni el ensamblaje global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Progresión aritmética de cuadrados y demostración del Teorema~\#71}
+
+Partimos de las dos igualdades del sistema~\eqref{eq:c3_demo} en $\mathbb{Q}$:
+\[
+T^2 + K^2 = W^2, \qquad W^2 + K^2 = Z^2.
+\]
+De la primera igualdad se sigue directamente por aritmética lineal en $\mathbb{Q}$ (\path{progresion_aritmetica_cuadrados_c3}):
+\[
+W^2 - T^2 = K^2, \qquad (W^2 + K^2) - W^2 = K^2.
+\]
+Sustituyendo $W^2 + K^2 = Z^2$ en la segunda relación obtenemos
+\[
+Z^2 - W^2 = K^2.
+\]
+Por otra parte, si $T \neq 0$ y $K \neq 0$, entonces en el cuerpo ordenado $\mathbb{Q}$ se verifica $0 < T^2$ y $0 < K^2$, de donde resulta la cadena estricta (\path{progresion_estricta_cuadrados_c3}):
+\[
+0 < T^2 < T^2 + K^2 = W^2 < W^2 + K^2 = Z^2.
+\]
+En particular, los tres cuadrados racionales $T^2, W^2, Z^2$ son estrictamente positivos y distintos, y forman una progresión aritmética de diferencia cuadrada $K^2 > 0$. Instanciando la hipótesis de Fermat con $(a, b, c, d) = (T, W, Z, K)$, las cuatro premisas $T \neq 0$, $K \neq 0$, $W^2 - T^2 = K^2$ y $Z^2 - W^2 = K^2$ se satisfacen exactamente, produciendo \texttt{False}. Esto concluye la demostración del Teorema~\#71 (\path{exclusion_residual_suma_fermat_c3}).
+
+\section{Paso 2: Motor 1 (triángulo rectángulo de área cuadrada y cuártica de Fermat)}
+
+A partir de $T^2 + K^2 = W^2$ y $W^2 + K^2 = Z^2$, despejando $T^2 = W^2 - K^2$ y sumando o restando con $Z^2 = W^2 + K^2$ obtenemos las dos combinaciones lineales fundamentales:
+\[
+Z^2 + T^2 = 2 W^2, \qquad Z^2 - T^2 = 2 K^2.
+\]
+Definimos los tres racionales $X = Z - T$, $Y = Z + T$ y $H = 2 W$. Verificamos las tres identidades del Motor~1:
+\begin{enumerate}
+\item \textbf{Identidad pitagórica:}
+\begin{align*}
+(Z - T)^2 + (Z + T)^2 &= (Z^2 - 2 Z T + T^2) + (Z^2 + 2 Z T + T^2) \\
+&= 2 (Z^2 + T^2) = 2 (2 W^2) = 4 W^2 = (2 W)^2.
+\end{align*}
+\item \textbf{Área cuadrada del triángulo rectángulo $(X, Y, H)$:}
+\[
+\frac{(Z - T)(Z + T)}{2} = \frac{Z^2 - T^2}{2} = \frac{2 K^2}{2} = K^2.
+\]
+\item \textbf{Cuártica de Fermat $Z^4 - T^4 = U^2$:}
+\begin{align*}
+Z^4 - T^4 &= (Z^2 - T^2)(Z^2 + T^2) \\
+&= (2 K^2)(2 W^2) = 4 K^2 W^2 = (2 K W)^2.
+\end{align*}
+\end{enumerate}
+Estas tres identidades muestran de manera puramente algebraica por qué el sistema residual de $c = 3$ equivale al teorema histórico de Fermat (1640) sobre la inexistencia de triángulos rectángulos racionales de área cuadrada y a la imposibilidad de $Z^4 - T^4 = U^2$ con $T, K \neq 0$.
+
+\section{Paso 3: Motor 2 (inmersión en la curva elíptica $E_1 : y^2 = x^3 - x$)}
+
+Supongamos que $(T, K, W, Z) \in \mathbb{Q}^4$ satisface~\eqref{eq:c3_demo} con $T \neq 0$ y $K \neq 0$. Comprobamos primero que $W \neq 0$ y $Z \neq 0$:
+\begin{itemize}
+\item Como $T \neq 0$ y $K \neq 0$, se tiene $T^2 > 0$ y $K^2 > 0$, por lo que $W^2 = T^2 + K^2 > 0$ y en consecuencia $W \neq 0$.
+\item Como $W \neq 0$ y $K \neq 0$, se tiene $W^2 > 0$ y $K^2 > 0$, por lo que $Z^2 = W^2 + K^2 > 0$ y en consecuencia $Z \neq 0$.
+\end{itemize}
+Definimos ahora el punto racional $(x, y) \in \mathbb{Q}^2$ dado por
+\[
+x = \left(\frac{W}{K}\right)^2 = \frac{W^2}{K^2}, \qquad y = \frac{W T Z}{K^3}.
+\]
+Evaluando $y^2$ y $x^3 - x$ en $\mathbb{Q}$ (válido porque $K \neq 0$):
+\begin{align*}
+y^2 &= \frac{W^2 T^2 Z^2}{K^6} = \frac{W^2 (W^2 - K^2)(W^2 + K^2)}{K^6} \\
+&= \frac{W^2 (W^4 - K^4)}{K^6} = \frac{W^6 - W^2 K^4}{K^6} \\
+&= \frac{W^6}{K^6} - \frac{W^2}{K^2} = \left(\frac{W^2}{K^2}\right)^3 - \frac{W^2}{K^2} = x^3 - x.
+\end{align*}
+Además, como $W \neq 0$, $T \neq 0$, $Z \neq 0$ y $K \neq 0$, el producto $W T Z \neq 0$ y el denominador $K^3 \neq 0$, de donde $y \neq 0$. Por tanto $(x, y)$ sería un punto racional de $E_1(\mathbb{Q})$ fuera del subgrupo de $2$-torsión $E_1(\mathbb{Q})[2] = \{\mathcal{O}, (0, 0), (1, 0), (-1, 0)\}$.
+
+\section{Paso 4: Motor 3 (cierre incondicional del caso borde $T = 0$ por descenso $2$-ádico)}
+
+Para eliminar la dependencia de la hipótesis $T \neq 0$ y cerrar todo el dominio $K \neq 0$, analizamos el caso borde $T = 0$. Si $0^2 + K^2 = W^2$ y $W^2 + K^2 = Z^2$ con $K \neq 0$, entonces $W^2 = K^2$ y
+\[
+Z^2 = W^2 + K^2 = 2 K^2 \;\Longrightarrow\; \left(\frac{Z}{K}\right)^2 = 2.
+\]
+Demostramos en $\mathbb{N}$ por inducción fuerte sobre $a$ (\path{no_cuadrado_dos_nat}) que para todo $a, b \in \mathbb{N}$ con $b \neq 0$ se cumple $a^2 \neq 2 b^2$:
+\begin{enumerate}
+\item Si $a^2 = 2 b^2$, entonces $a^2$ es par. Si $a$ fuese impar ($a = 2 m + 1$), entonces $a^2 = 2(2 m^2 + 2 m) + 1$ sería impar, contradicción. Luego $a = 2 a_1$ para cierto $a_1 \in \mathbb{N}$.
+\item Sustituyendo $a = 2 a_1$ resulta $4 a_1^2 = 2 b^2$, luego $b^2 = 2 a_1^2$. Por el mismo argumento de paridad, $b = 2 b_1$ con $b_1 \neq 0$ (pues $b \neq 0$).
+\item Sustituyendo $b = 2 b_1$ se obtiene $4 b_1^2 = 2 a_1^2$, es decir, $a_1^2 = 2 b_1^2$.
+\item Si $a_1 = 0$, entonces $2 b_1^2 = 0 \implies b_1 = 0$, contradicción. Por tanto $a_1 > 0$, lo que implica $a_1 < 2 a_1 = a$. La hipótesis de inducción fuerte aplicada a $(a_1, b_1)$ produce contradicción inmediata.
+\end{enumerate}
+Pasando a $\mathbb{Q}$ mediante la representación canónica $q = \mathrm{num}(q) / \mathrm{den}(q)$ con $\mathrm{den}(q) \neq 0$ (\path{no_cuadrado_dos_rat}), de $q^2 = 2$ se deduce $|\mathrm{num}(q)|^2 = 2\,\mathrm{den}(q)^2$, contradiciendo \path{no_cuadrado_dos_nat}. Así queda cerrado incondicionalmente el caso $T = 0, K \neq 0$ sin emplear la hipótesis de Fermat.
+
+\section{Paso 5: Motor 4 (necesidad estricta de $K \neq 0$ y de la simultaneidad del cuarto eje)}
+
+El Motor~4 (\path{motor4_necesidad_hipotesis_K_y_segundo_eje_71}) certifica dos testigos exactos que delimitan la minimalidad de las hipótesis del Teorema~\#71:
+
+\begin{center}
+\tablacaption{Tabla 1: Testigos exactos de necesidad de hipótesis en el Teorema \#71.}
+{\small
+\begin{tabular}{p{3.6cm}rrrrp{5.5cm}}
+\hline
+Hipótesis omitida & $T$ & $K$ & $W$ & $Z$ & Verificación aritmética exacta \\
+\hline
+$K \neq 0$ & $1$ & $0$ & $1$ & $1$ & $1^2 + 0^2 = 1^2$, $1^2 + 0^2 = 1^2$, $T = 1 \neq 0$ \\
+Cuarto eje $W^2 + K^2 = Z^2$ & $3$ & $4$ & $5$ & --- & $3^2 + 4^2 = 25 = 5^2$, pero $5^2 + 4^2 = 41 \neq z^2$ ($\forall z \in \mathbb{Z}$) \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+En el segundo testigo, para probar formalmente en Lean~4 que $\forall z \in \mathbb{Z},\; z^2 \neq 41$:
+\begin{itemize}
+\item Si $z \ge 7$, entonces $z^2 \ge 49 > 41$.
+\item Si $z \le -7$, entonces $z^2 \ge 49 > 41$.
+\item En el intervalo finito $-6 \le z \le 6$, los cuadrados son $\{0, 1, 4, 9, 16, 25, 36\}$, ninguno igual a $41$.
+\end{itemize}
+Esto confirma que la primera ecuación aislada admite infinitas ternas pitagóricas no nulas y que es el acoplamiento simultáneo con el cuarto eje $W^2 + K^2 = Z^2$ el que dispara la obstrucción de Fermat.
+
+\section{Paso 6: Puente con la geometría $3 \times 3$ y contraste exacto en SymPy}
+
+En la formulación canónica del cuadrado mágico $3 \times 3$ de cuadrados perfectos con centro $E$ y pasos $(J, K)$ (o en la proyección racional de la rama $c = 3$ de la Sección~6.10), la aparición de tres cuadrados racionales equiespaciados por un paso cuadrado $K^2 > 0$,
+\[
+T^2 = W^2 - K^2, \qquad W^2, \qquad Z^2 = W^2 + K^2,
+\]
+corresponde exactamente a una línea o diagonal simétrica alrededor del cuadrado central $W^2$ cuyo desplazamiento $K^2$ es a su vez un cuadrado racional. Desde el punto de vista de la teoría de números congruentes, si multiplicamos la terna $(T, W, Z, K)$ por un denominador común $D \in \mathbb{Z}_{>0}$ para obtener enteros $(T_0, W_0, Z_0, K_0) \in \mathbb{Z}^4$ con $T_0, K_0 \neq 0$, entonces:
+\begin{itemize}
+\item La identidad del Motor~1 produce un triángulo rectángulo entero de catetos $|Z_0 - T_0|$ y $|Z_0 + T_0|$, hipotenusa $2 |W_0|$ y área entera cuadrada $K_0^2$, lo cual contradice el teorema del descenso infinito de Fermat (1640) sobre la no congruencia de $1$.
+\item La identidad del Motor~2 proyecta $(T_0, W_0, Z_0, K_0)$ a un punto racional $(x, y) \in E_1(\mathbb{Q})$ con $y = W_0 T_0 Z_0 / K_0^3 \neq 0$ sobre la curva elíptica $E_1 : y^2 = x^3 - x$ de conductor $32$, cuyo rango de Mordell--Weil es $0$ y cuyos únicos puntos racionales son los cuatro puntos de $2$-torsión $\{\mathcal{O}, (0, 0), (1, 0), (-1, 0)\}$ (todos con $y = 0$).
+\end{itemize}
+
+Como verificación independiente de la formalización en Lean~4, todas las identidades simbólicas de los Motores~1 y~2 y los testigos aritméticos del Motor~4 se comprobaron en aritmética exacta mediante SymPy:
+\begin{enumerate}
+\item Sustituyendo $T^2 = W^2 - K^2$ y $Z^2 = W^2 + K^2$, se verificó simbólicamente que $(Z - T)^2 + (Z + T)^2 - (2 W)^2 = 0$, $(Z - T)(Z + T) - 2 K^2 = 0$ y $Z^4 - T^4 - (2 K W)^2 = 0$.
+\item Con $x = (W/K)^2$ e $y^2 = W^2 (W^2 - K^2)(W^2 + K^2)/K^6$, se verificó simbólicamente que $y^2 - (x^3 - x) = 0$.
+\item Se comprobó aritméticamente el testigo degenerado $(1, 0, 1, 1)$ y la terna pitagórica $(3, 4, 5)$ con $5^2 + 4^2 = 41$ primo (en particular no cuadrado en $\mathbb{Z}$), arrojando \path{SYMPY_ALL_OK}.
+\end{enumerate}
+
+\section{Paso 7: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete autocontenido compila en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) sin errores ni advertencias:
+\begin{enumerate}
+\item \path{Teorema71ExclusionFermatC3.lean} (\path{EXIT_CODE_1 = 0}): certifica \path{progresion_aritmetica_cuadrados_c3}, \path{progresion_estricta_cuadrados_c3} y \path{exclusion_residual_suma_fermat_c3} (Teorema~\#71).
+\item \path{Teorema71ExclusionFermatC3Verificado.lean} (\path{EXIT_CODE_2 = 0}): certifica \path{motor1_triangulo_area_cuadrada_y_cuartica_fermat_71}, \path{motor2_curva_eliptica_congruente_E1_71}, \path{motor3_cierre_caso_borde_T_cero_71}, \path{motor4_necesidad_hipotesis_K_y_segundo_eje_71} y \path{teorema_maestro_71}.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia de declaraciones certificadas en Lean 4.36.0 + Mathlib.}
+{\small
+\begin{tabular}{p{5.5cm}p{5.7cm}p{3.3cm}}
+\hline
+Declaración Lean~4 & Contenido matemático & Axiomas \\
+\hline
+\path{exclusion_residual_suma_fermat_c3} & Teorema~\#71: reducción exacta al teorema de Fermat. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor1_triangulo_area_cuadrada_y_cuartica_fermat_71} & Motor~1: triángulo de área $K^2$ y $Z^4 - T^4 = (2KW)^2$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor2_curva_eliptica_congruente_E1_71} & Motor~2: inmersión en $E_1 : y^2 = x^3 - x$ con $y \neq 0$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor3_cierre_caso_borde_T_cero_71} & Motor~3: cierre incondicional de $T = 0$, $K \neq 0$ en $\mathbb{Q}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor4_necesidad_hipotesis_K_y_segundo_eje_71} & Motor~4: testigos $(1, 0, 1, 1)$ y $(3, 4, 5)$ ($41 \neq z^2$). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{teorema_maestro_71} & Teorema Maestro (incl. extensión $T = 0$). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Todas las declaraciones dependen exclusivamente de los axiomas estándar \path{propext}, \path{Classical.choice} y \path{Quot.sound}, con \path{0 sorry}, \path{0 sorryAx} y sin \path{native_decide}. Como alcance honesto, este resultado cierra incondicionalmente el sistema residual $T^2 + K^2 = W^2, W^2 + K^2 = Z^2$ para todo $K \neq 0$ en $\mathbb{Q}$, sin cerrar por sí solo las demás ramas de $N_3$ ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}

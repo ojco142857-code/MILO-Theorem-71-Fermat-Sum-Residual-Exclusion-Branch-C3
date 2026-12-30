@@ -1,0 +1,25 @@
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
+0
+--- SALIDA Teorema71ExclusionFermatC3.lean ---
+'CuadradosMagicos3x3.Nivel3.progresion_aritmetica_cuadrados_c3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.progresion_estricta_cuadrados_c3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.exclusion_residual_suma_fermat_c3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- SALIDA Teorema71ExclusionFermatC3Verificado.lean ---
+'MILO.Teorema71Verificado.motor1_triangulo_area_cuadrada_y_cuartica_fermat_71' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema71Verificado.motor2_curva_eliptica_congruente_E1_71' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema71Verificado.motor3_cierre_caso_borde_T_cero_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema71Verificado.motor4_necesidad_hipotesis_K_y_segundo_eje_71' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema71Verificado.teorema_maestro_71' depends on axioms: [propext, Classical.choice, Quot.sound]

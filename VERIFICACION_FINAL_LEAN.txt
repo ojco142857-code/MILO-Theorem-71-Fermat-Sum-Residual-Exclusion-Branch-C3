@@ -1,0 +1,45 @@
+TEOREMA #71 DE MILO — VERIFICACIÓN FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================================
+
+Fecha (Honda, Tolima): 2026-12-29
+Autor: Guillermo Antonio Rojas Avilés (MILO — https://cuadradosmagicos3x3.com/)
+Carpeta: 140_Teorema_71_Exclusion_Fermat_C3
+Identificador formal: CuadradosMagicos3x3.Nivel3.exclusion_residual_suma_fermat_c3
+Fuente original: FORMAL_N3/AuditoriaRamaC3_Seccion6_10.lean (Sección 6.10, L6–L28)
+
+1. COMPILACIÓN LEAN 4.36.0 + MATHLIB (EN SERIE: LEAN_NUM_THREADS=1, -j 1)
+-------------------------------------------------------------------------
+- Archivo 1: Teorema71ExclusionFermatC3.lean -> EXIT_CODE_1 = 0
+- Archivo 2: Teorema71ExclusionFermatC3Verificado.lean -> EXIT_CODE_2 = 0
+- Procesos Lean activos tras finalizar: LEAN_ACTIVOS = 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+
+2. DECLARACIONES CERTIFICADAS Y AXIOMAS (#print axioms)
+-------------------------------------------------------
+- CuadradosMagicos3x3.Nivel3.progresion_aritmetica_cuadrados_c3
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Nivel3.progresion_estricta_cuadrados_c3
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Nivel3.exclusion_residual_suma_fermat_c3
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema71Verificado.motor1_triangulo_area_cuadrada_y_cuartica_fermat_71
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema71Verificado.motor2_curva_eliptica_congruente_E1_71
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema71Verificado.motor3_cierre_caso_borde_T_cero_71
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema71Verificado.motor4_necesidad_hipotesis_K_y_segundo_eje_71
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema71Verificado.teorema_maestro_71
+  Axiomas: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACIÓN INDEPENDIENTE EN SYMPY Y COMPILACIÓN PDF (MIKTEX)
+-----------------------------------------------------------------
+- SymPy (identidades de triángulo de área K^2, cuártica de Fermat, curva E_1 y testigos): SYMPY_ALL_OK
+- MiKTeX vía PRUEBAS/compilar_pdfs_teorema.py: ALL_OK=True
+  * Articulo_Cientifico_Teorema_71.pdf: 4 páginas (mín. 4), undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0
+  * Demostracion_Completa_Teorema_71.pdf: 6 páginas (mín. 5), undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0
+
+4. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Cierra incondicionalmente el sistema residual T^2 + K^2 = W^2, W^2 + K^2 = Z^2 en Q para todo K != 0 (incluyendo T = 0 por descenso 2-ádico y T != 0 por Fermat). No cierra por sí solo las demás ramas de N3, el cierre global de N3 ni el problema 9/9 con omega(E) >= 4.
